@@ -18,6 +18,7 @@ import OperationsRouter from "./routes/managerRegistrationOperations.routes.js";
 import scheduleRouter from "./routes/managerScheduleOperations.routes.js";
 import createIncidentsTable from "./models/Incident.model.js";
 import incidentRouter from "./routes/incidents.route.js";
+import attendanceRouter from "./routes/attendance.route.js";
 import managerExpensesRouter from "./routes/managerExpenses.route.js";
 import parentPaymentRouter from "./routes/parentpayment.route.js";
 import babysitterOperationsRouter from "./routes/BabySitterOperations.routes.js";
@@ -50,6 +51,7 @@ app.use("/api/incidents", incidentRouter);
 app.use("/api/expenses", managerExpensesRouter);
 app.use("/api/parentpayments", parentPaymentRouter);
 app.use("/api/babysitter", babysitterOperationsRouter);
+app.use("/api/attendance", attendanceRouter);
 
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);

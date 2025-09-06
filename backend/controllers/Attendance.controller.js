@@ -9,6 +9,14 @@ export const createAttendance = async (req, res) => {
             return res.status(400).json({ message: "baby_id, date and status are required" });
         }
 
+        // // Check if baby exists
+        // const babyCheckQuery = "SELECT * FROM babies WHERE id = ?";
+        // const [babyExists] = await db.query(babyCheckQuery, [baby_id]);
+
+        // if (babyExists.length === 0) {
+        //   return res.status(404).json({ message: "Baby not found" });
+        // }
+
         const query = `
             INSERT INTO attendance (baby_id, date, status, check_in_time, check_out_time, remarks)
             VALUES (?, ?, ?, ?, ?, ?)
@@ -76,7 +84,7 @@ export const updateAttendance = async (req, res) => {
         const { baby_id, date, status, check_in_time, check_out_time, remarks } = req.body;
 
         // Check if record exists
-        const checkQuery = "SELECT * FROM attendance WHERE attendance_id = ?";
+        const checkQuery = "SELECT * FROM attendance WHERE id = ?";
         const [existing] = await db.query(checkQuery, [id]);
 
         if (existing.length === 0) {
@@ -94,7 +102,7 @@ export const updateAttendance = async (req, res) => {
         const updateQuery = `
             UPDATE attendance 
             SET baby_id = ?, date = ?, status = ?, check_in_time = ?, check_out_time = ?, remarks = ?
-            WHERE attendance_id = ?
+            WHERE id = ?
         `;
         const [updateResult] = await db.query(updateQuery, [
             updatedBabyId,
@@ -123,14 +131,14 @@ export const deleteAttendance = async (req, res) => {
         const { id } = req.params;
 
         // Check if record exists
-        const checkQuery = "SELECT * FROM attendance WHERE attendance_id = ?";
+        const checkQuery = "SELECT * FROM attendance WHERE id = ?";
         const [existing] = await db.query(checkQuery, [id]);
 
         if (existing.length === 0) {
             return res.status(404).json({ message: "Attendance record not found" });
         }
 
-        const deleteQuery = "DELETE FROM attendance WHERE attendance_id = ?";
+        const deleteQuery = "DELETE FROM attendance WHERE id = ?";
         const [deleteResult] = await db.query(deleteQuery, [id]);
 
         if (deleteResult.affectedRows === 0) {
