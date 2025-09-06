@@ -7,6 +7,7 @@ import MySchedules from "../components/BabysitterView/MySchedules";
 import ReportedIncidents from "../components/BabysitterView/ReportedIncidents";
 import ReportIncident from "../components/BabysitterView/ReportIncident";
 import MyPayments from "../components/BabysitterView/MyPayments";
+import Attendances from "../components/BabysitterView/Attendances";
 import logo from "../assets/DayCare_logo.jpg";
 
 const BabysitterDashboard = ({ setIsLoggedIn, setUserRole }) => {
@@ -119,6 +120,15 @@ const BabysitterDashboard = ({ setIsLoggedIn, setUserRole }) => {
 						navigate={navigate}
 					/>
 				);
+			case "attendance":
+				return (
+					<Attendances
+						setIsLoggedIn={setIsLoggedIn}
+						setUserRole={setUserRole}
+						formatDate={formatDate}
+						navigate={navigate}
+					/>
+				);
 			default:
 				return null;
 		}
@@ -175,6 +185,15 @@ const BabysitterDashboard = ({ setIsLoggedIn, setUserRole }) => {
 									: "text-gray-600 hover:text-pink-500"
 							}`}>
 							My Payments
+						</button>
+						<button
+							onClick={() => setActiveSection("attendance")}
+							className={`font-medium transition-all duration-200 relative pb-2 ${
+								activeSection === "attendance"
+									? "text-pink-500 font-semibold after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-1 after:bg-pink-500 after:rounded-full"
+									: "text-gray-600 hover:text-pink-500"
+							}`}>
+							Attendance
 						</button>
 						<button
 							onClick={handleLogout}
