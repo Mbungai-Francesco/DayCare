@@ -61,7 +61,7 @@ const ManagerLogin = ({ setIsLoggedIn, setUserRole }) => {
                 backgroundPosition: "center",
             }}
         >
-            <div className="absolute inset-0 bg-opacity-70 backdrop-blur-sm"></div>
+            <div className="absolute inset-0 bg-opacity-70 backdrop-blur-xs"></div>
             <div className="max-w-md w-full bg-white bg-opacity-90 rounded-xl shadow-lg p-8 space-y-8 relative z-10">
                 <div className="text-center">
                     <div className="mx-auto w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center">

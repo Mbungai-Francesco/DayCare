@@ -13,6 +13,7 @@ import {
 import { FaCalendarAlt } from "react-icons/fa";
 import { FaFilePen } from "react-icons/fa6";
 import { CgDanger } from "react-icons/cg";
+import logo from "../assets/DayCare_logo.jpg";
 
 const ManagerDashboard = ({ setIsLoggedIn, setUserRole }) => {
 	const navigate = useNavigate();
@@ -43,6 +44,7 @@ const ManagerDashboard = ({ setIsLoggedIn, setUserRole }) => {
 		<div className='min-h-screen bg-gray-100 flex'>
 			<div className='w-64 bg-[#cfcfcf] text-slate-800 p-6 flex flex-col shadow-lg'>
 				<h2 className='text-2xl font-bold mb-8 text-center border-b-2 border-gray-400 pb-4'>
+					<img src={logo} alt="DayCare Logo" className="mx-auto mb-2 aspect-square w-[64px]" />
 					Manager Dashboard
 				</h2>
 				<nav className='space-y-2 flex-1'>

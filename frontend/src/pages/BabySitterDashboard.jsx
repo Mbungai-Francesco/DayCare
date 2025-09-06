@@ -7,6 +7,7 @@ import MySchedules from "../components/BabysitterView/MySchedules";
 import ReportedIncidents from "../components/BabysitterView/ReportedIncidents";
 import ReportIncident from "../components/BabysitterView/ReportIncident";
 import MyPayments from "../components/BabysitterView/MyPayments";
+import logo from "../assets/DayCare_logo.jpg";
 
 const BabysitterDashboard = ({ setIsLoggedIn, setUserRole }) => {
 	const [babysitterName, setBabysitterName] = useState("Babysitter");
@@ -124,9 +125,10 @@ const BabysitterDashboard = ({ setIsLoggedIn, setUserRole }) => {
 	};
 
 	return (
-		<div className='min-h-screen bg-gradient-to-br from-pink-50 to-purple-50 pt-20'>
-			<nav className='bg-white/80 backdrop-blur-md shadow-lg sticky top-0 z-10 p-4 border-b border-pink-100'>
-				<div className='max-w-[1400px] mx-auto flex flex-col sm:flex-row justify-between items-center'>
+		<div className='min-h-screen bg-gradient-to-br from-pink-50 to-purple-50'>
+			<nav className='bg-white/80 backdrop-blur-md shadow-lg sticky top-0 z-10 p-4 border-b border-pink-100 flex gap-10 items-center justify-between'>
+				<img src={logo} alt="DayCare Logo" className="mb-2 aspect-square w-[64px]" />
+				<div className='w-full flex flex-col sm:flex-row justify-between items-center'>
 					<div className='flex items-center space-x-4 mb-4 sm:mb-0'>
 						<div className='w-12 h-12 rounded-full bg-gradient-to-br from-pink-200 to-purple-200 flex items-center justify-center'>
 							<span className='text-xl font-bold text-pink-600'>
