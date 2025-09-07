@@ -18,6 +18,8 @@ const BabySitterLogin = ({ setIsLoggedIn, setUserRole }) => {
 
 	const handleSubmit = async (e) => {
 		e.preventDefault();
+		console.log("Submitting login form:", formData);
+
 		if (!formData.email || !formData.password) {
 			toast.error("Please fill in all fields", { position: "top-right" });
 			return;
