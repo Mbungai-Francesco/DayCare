@@ -97,6 +97,12 @@ const ManagerDashboard = ({ setIsLoggedIn, setUserRole }) => {
 						<span className='group-hover:font-medium'>Expenses</span>
 					</Link>
 					<Link
+						to='/manager/dashboard/attendance'
+						className='flex items-center p-3 hover:bg-gray-400 rounded-md transition-all duration-200 hover:translate-x-1 hover:shadow-md group'>
+						<FaMoneyBillWave className='mr-3 text-lg group-hover:text-yellow-600 transition-colors' />
+						<span className='group-hover:font-medium'>Attendance</span>
+					</Link>
+					<Link
 						to='/manager/dashboard/finances'
 						className='flex items-center p-3 hover:bg-gray-400 rounded-md transition-all duration-200 hover:translate-x-1 hover:shadow-md group'>
 						<FaChartLine className='mr-3 text-lg group-hover:text-purple-600 transition-colors' />

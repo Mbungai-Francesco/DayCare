@@ -13,6 +13,7 @@ import Payments from "./components/Payments/Payments";
 import Expenses from "./components/Expenses/Expenses";
 import Finances from "./components/Finances/Finances";
 import BabySitterDashboard from "./pages/BabySitterDashboard";
+import Attendances from "./components/BabysitterView/Attendances";
 
 
 function App() {
@@ -33,6 +34,20 @@ function App() {
             navigate("/babysitter/login");
         }
     }, [isLoggedIn, location.pathname, navigate, userRole]);
+
+    const formatDate = (dateString) => {
+		try {
+			const date = new Date(dateString);
+			return date.toLocaleDateString("en-US", {
+				year: "numeric",
+				month: "long",
+				day: "numeric",
+			});
+		} catch (error) {
+			console.error("Error formatting date:", error);
+			return dateString || "N/A";
+		}
+	};
 
     return (
         <>
@@ -82,6 +97,8 @@ function App() {
                     <Route path="payments" element={<Payments setIsLoggedIn={setIsLoggedIn} setUserRole={setUserRole} />} />
                     <Route path="expenses" element={<Expenses setIsLoggedIn={setIsLoggedIn} setUserRole={setUserRole} />} />
                     <Route path="finances" element={<Finances setIsLoggedIn={setIsLoggedIn} setUserRole={setUserRole} />} />
+                    <Route path="attendance" element={<Attendances 
+                    formatDate={formatDate}/>} />
                     <Route path="schedule" element={<Schedules setIsLoggedIn={setIsLoggedIn} setUserRole={setUserRole} />} />
                 </Route>
                 <Route
